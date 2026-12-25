@@ -41,6 +41,13 @@ export function MeetingForm({
 
   return (
     <div ref={composerRef} className="composer-card">
+      <div className="composer-topline">
+        <p className="composer-kicker">01 / Исходный текст</p>
+        <span className={`composer-state${isSubmitting ? " is-busy" : ""}`}>
+          <span className="composer-state-dot" aria-hidden="true" />
+          {isSubmitting ? "Анализируем" : "Готов к работе"}
+        </span>
+      </div>
       <form id="meeting-form" onSubmit={handleSubmit} onKeyDown={handleKeyDown} noValidate>
         <div className="field-heading">
           <label id="meeting-text-label" htmlFor="meeting-text">

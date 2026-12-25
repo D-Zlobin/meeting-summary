@@ -57,30 +57,30 @@ async function expectNoHorizontalOverflow(page: Page) {
   expect(metrics.bodyScrollWidth, JSON.stringify(metrics)).toBeLessThanOrEqual(metrics.innerWidth);
 }
 
-test.describe("React-интерфейс «Итоги» (подменённый API)", () => {
-  test("начальная тёмная тема независимо от системной, отсутствие светлой вспышки и служебных меток мока", async ({
+test.describe("React-интерфейс «Суммаризатор» (подменённый API)", () => {
+  test("начальная светлая тема независимо от системной, отсутствие тёмной вспышки и служебных меток мока", async ({
     browser,
     baseURL
   }) => {
     const context = await browser.newContext({
-      colorScheme: "light",
+      colorScheme: "dark",
       viewport: { width: 1280, height: 900 }
     });
     const page = await context.newPage();
     const htmlResponse = await page.request.get(`${baseURL}/`);
     const html = await htmlResponse.text();
-    expect(html).toContain('data-theme="dark"');
-    expect(html).not.toContain('data-theme="light"');
+    expect(html).toContain('data-theme="light"');
+    expect(html).not.toContain('data-theme="dark"');
 
     await page.goto("/");
-    await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
-    await expect(page.locator("html")).toHaveCSS("color-scheme", "dark");
+    await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
+    await expect(page.locator("html")).toHaveCSS("color-scheme", "light");
     await expect(page.getByLabel("Текст встречи")).toBeVisible();
     await expect(page.locator("#character-count")).toHaveText("0 / 50 000");
     await expect(page.getByText("Текст передаётся в Polza.ai")).toBeVisible();
     await expect(page.getByRole("button", { name: "Использовать пример" })).toHaveCount(3);
     await expect(page.getByText("Мок интерфейса")).toHaveCount(0);
-    await expect(page.getByRole("button", { name: "Включить светлую тему" })).toBeVisible();
+    await expect(page.getByRole("button", { name: "Включить тёмную тему" })).toBeVisible();
     await context.close();
   });
 
@@ -282,18 +282,18 @@ test.describe("React-интерфейс «Итоги» (подменённый A
     await expect(page.locator("[data-state='success']")).toBeVisible();
     expect(api.count()).toBe(1);
 
-    await page.getByRole("button", { name: "Включить светлую тему" }).click();
-    await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
-    await expect(page.locator("html")).toHaveCSS("color-scheme", "light");
-    await expect(page.getByRole("button", { name: "Включить тёмную тему" })).toBeVisible();
+    await page.getByRole("button", { name: "Включить тёмную тему" }).click();
+    await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
+    await expect(page.locator("html")).toHaveCSS("color-scheme", "dark");
+    await expect(page.getByRole("button", { name: "Включить светлую тему" })).toBeVisible();
     await expect(page.getByLabel("Текст встречи")).toHaveValue("Сохраняемый текст");
     await expect(page.locator("[data-state='success']")).toBeVisible();
 
     await page.getByLabel("Текст встречи").fill("");
     await page.getByRole("button", { name: "Сформировать резюме" }).click();
     await expect(page.locator("#input-error")).toHaveText("Введите текст встречи");
-    await page.getByRole("button", { name: "Включить тёмную тему" }).click();
-    await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
+    await page.getByRole("button", { name: "Включить светлую тему" }).click();
+    await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
     await expect(page.locator("#input-error")).toHaveText("Введите текст встречи");
     expect(api.count()).toBe(1);
   });
@@ -305,12 +305,12 @@ test.describe("React-интерфейс «Итоги» (подменённый A
     await page.keyboard.press("Tab");
     await expect(page.locator(".brand")).toBeFocused();
     await page.keyboard.press("Tab");
-    const toggle = page.getByRole("button", { name: "Включить светлую тему" });
+    const toggle = page.getByRole("button", { name: "Включить тёмную тему" });
     await expect(toggle).toBeFocused();
     const outlineStyle = await toggle.evaluate((el) => getComputedStyle(el).outlineStyle);
     expect(outlineStyle).not.toBe("none");
     await page.keyboard.press("Enter");
-    await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
+    await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
 
     await page.keyboard.press("Tab");
     await expect(page.getByLabel("Текст встречи")).toBeFocused();
@@ -393,9 +393,9 @@ test.describe("Адаптивность, области нажатия, темы
 
       for (const theme of ["dark", "light"] as const) {
         await page.goto("/");
-        await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
-        if (theme === "light") {
-          await page.getByRole("button", { name: "Включить светлую тему" }).click();
+        await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
+        if (theme === "dark") {
+          await page.getByRole("button", { name: "Включить тёмную тему" }).click();
         }
         await expect(page.locator("html")).toHaveAttribute("data-theme", theme);
 

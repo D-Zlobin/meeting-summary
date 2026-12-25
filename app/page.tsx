@@ -14,7 +14,6 @@ import { MeetingExamples } from "@/components/meeting-examples";
 import { MeetingForm } from "@/components/meeting-form";
 import { MeetingResults } from "@/components/meeting-results";
 import { MeetingStatus } from "@/components/meeting-status";
-import { SparklesIcon } from "@/components/icons";
 import { ThemeToggle, type ThemeName } from "@/components/theme-toggle";
 
 type ScenarioStatus = "idle" | "loading" | "success" | "error";
@@ -24,7 +23,7 @@ export default function HomePage() {
   const [status, setStatus] = useState<ScenarioStatus>("idle");
   const [result, setResult] = useState<SummaryResult | null>(null);
   const [inputError, setInputError] = useState<string | null>(null);
-  const [theme, setTheme] = useState<ThemeName>("dark");
+  const [theme, setTheme] = useState<ThemeName>("light");
 
   const textareaRef = useRef<HTMLTextAreaElement>(null);
   const composerRef = useRef<HTMLDivElement>(null);
@@ -130,25 +129,60 @@ export default function HomePage() {
     <>
       <header className="site-header">
         <div className="header-inner shell-container">
-          <Link className="brand" href="/" aria-label="Итоги — на главную">
-            <span className="brand-mark">
-              <SparklesIcon />
+          <Link className="brand" href="/" aria-label="Суммаризатор — на главную">
+            <span className="brand-mark" aria-hidden="true">
+              <span className="brand-symbol">∑</span>
             </span>
-            <span>Итоги</span>
+            <span className="brand-name">
+              Суммаризатор<span aria-hidden="true">.</span>
+            </span>
           </Link>
-          <ThemeToggle theme={theme} onToggle={handleToggleTheme} />
+          <div className="header-right">
+            <span className="header-caption">AI-помощник для команд</span>
+            <ThemeToggle theme={theme} onToggle={handleToggleTheme} />
+          </div>
         </div>
       </header>
 
       <main className="page-shell shell-container">
         <section className="hero" aria-labelledby="page-title">
-          <p className="eyebrow">Встречи без лишней переписки</p>
-          <h1 id="page-title" className="page-title">
-            Главное из каждой встречи
-          </h1>
-          <p className="hero-description">
-            Вставьте расшифровку — получите краткое резюме, список задач, ответственных и сроки.
-          </p>
+          <div className="hero-main">
+            <p className="eyebrow">
+              <span className="eyebrow-dot" aria-hidden="true" />
+              AI-суммаризация встреч
+            </p>
+            <h1 id="page-title" className="page-title">
+              Из разговора —<br />в понятные итоги
+            </h1>
+          </div>
+          <div className="hero-aside">
+            <p className="hero-description">
+              Вставьте расшифровку — получите краткое резюме и список задач, с которого удобно продолжить
+              работу.
+            </p>
+            <ol className="hero-output-list">
+              <li>
+                <span>01</span>
+                <strong>Резюме</strong>
+                <small>Главные решения</small>
+              </li>
+              <li>
+                <span>02</span>
+                <strong>Задачи</strong>
+                <small>Что нужно сделать</small>
+              </li>
+              <li>
+                <span>03</span>
+                <strong>Детали</strong>
+                <small>Ответственные и сроки</small>
+              </li>
+            </ol>
+          </div>
+          <div className="hero-ribbon" aria-hidden="true">
+            <span className="ribbon-lime" />
+            <span className="ribbon-secondary-accent" />
+            <span className="ribbon-label">Текст → решения → действия</span>
+          </div>
         </section>
 
         <MeetingForm
@@ -176,7 +210,13 @@ export default function HomePage() {
       </main>
 
       <footer className="site-footer shell-container">
-        <p>Демонстрационные данные · Ничего не сохраняется</p>
+        <div className="footer-inner">
+          <span className="footer-brand">
+            Суммаризатор<span aria-hidden="true">.</span>
+          </span>
+          <p>Демонстрационные данные · Ничего не сохраняется</p>
+          <span className="footer-note">Меньше переписки. Больше сделанного.</span>
+        </div>
       </footer>
     </>
   );

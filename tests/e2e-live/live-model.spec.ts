@@ -15,7 +15,7 @@ test.describe("Живой E2E через production Route Handler и DeepSeek V4
   test("контрольный пример: у Ани и Бориса нет срока пятница", async ({ page }, testInfo) => {
     const started = Date.now();
     await page.goto("/");
-    await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
+    await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
     await page.getByLabel("Текст встречи").fill(CONTROL_TEXT);
     await page.getByRole("button", { name: "Сформировать резюме" }).click();
     await expect(page.locator("[data-state='loading']")).toBeVisible();
@@ -46,15 +46,15 @@ test.describe("Живой E2E через production Route Handler и DeepSeek V4
     await page.getByRole("button", { name: "Сформировать резюме" }).click();
     await expect(page.locator("[data-state='loading']")).toBeVisible();
 
-    await page.getByRole("button", { name: "Включить светлую тему" }).click();
-    await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
+    await page.getByRole("button", { name: "Включить тёмную тему" }).click();
+    await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
     await expect(page.locator("[data-state='loading']")).toBeVisible();
     await expect(page.getByLabel("Текст встречи")).toHaveValue(inserted);
     await expect(page.getByLabel("Текст встречи")).toBeDisabled();
 
     await expect(page.locator("[data-state='success']")).toBeVisible();
     const elapsedMs = Date.now() - started;
-    await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
+    await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
 
     const items = page.locator(".task-item");
     await expect(items).toHaveCount(3);
@@ -68,7 +68,7 @@ test.describe("Живой E2E через production Route Handler и DeepSeek V4
       expect.arrayContaining([expect.stringMatching(/октябр|18/i)])
     );
 
-    await page.getByRole("button", { name: "Включить тёмную тему" }).click();
+    await page.getByRole("button", { name: "Включить светлую тему" }).click();
     await expect(page.locator("[data-state='success']")).toBeVisible();
     await attachMetrics(testInfo, { scenario: "release", elapsedMs, taskCount: 3, ok: true });
   });

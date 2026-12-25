@@ -1,6 +1,6 @@
 import type { MeetingExample } from "@/lib/meeting-examples";
 import { MEETING_EXAMPLES } from "@/lib/meeting-examples";
-import { ArrowIcon, FileIcon } from "./icons";
+import { ArrowIcon } from "./icons";
 
 interface MeetingExamplesProps {
   disabled: boolean;
@@ -18,12 +18,10 @@ export function MeetingExamples({ disabled, onSelect }: MeetingExamplesProps) {
         <span className="examples-count">{MEETING_EXAMPLES.length} примера</span>
       </div>
       <div className="examples-grid">
-        {MEETING_EXAMPLES.map((example) => (
+        {MEETING_EXAMPLES.map((example, index) => (
           <article key={example.id} className="example-card">
             <div className="example-topline">
-              <span className="example-icon">
-                <FileIcon />
-              </span>
+              <span className="example-number">{String(index + 1).padStart(2, "0")}</span>
               <span className="example-tag">{example.tag}</span>
             </div>
             <h3>{example.title}</h3>

@@ -9,7 +9,10 @@ export function MeetingResults({ result }: MeetingResultsProps) {
   return (
     <section className="results" aria-labelledby="results-title" data-state="success">
       <div className="results-heading">
-        <h2 id="results-title">Итоги встречи</h2>
+        <div>
+          <p className="results-kicker">02 / Результат</p>
+          <h2 id="results-title">Итоги встречи</h2>
+        </div>
         <span className="result-badge">
           <CheckIcon />
           Готово
@@ -27,7 +30,7 @@ export function MeetingResults({ result }: MeetingResultsProps) {
       <article className="tasks-card">
         <h3 className="result-label">
           <CheckIcon />
-          {result.tasks.length ? `Задачи · ${result.tasks.length}` : "Задачи"}
+          {result.tasks.length ? `03 / Задачи · ${result.tasks.length}` : "Задачи"}
         </h3>
         {result.tasks.length === 0 ? (
           <div className="empty-tasks">
