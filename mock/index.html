@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Мок интерфейса приложения для краткого резюмирования встреч и извлечения задач." />
+    <title>Итоги — резюме встречи за минуту</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <svg class="svg-sprite" aria-hidden="true">
+      <symbol id="icon-sparkles" viewBox="0 0 24 24">
+        <path d="m12 3-1.25 3.75L7 8l3.75 1.25L12 13l1.25-3.75L17 8l-3.75-1.25L12 3Z" />
+        <path d="m5 14-.85 2.15L2 17l2.15.85L5 20l.85-2.15L8 17l-2.15-.85L5 14Zm14-3-1 2.5-2.5 1 2.5 1L19 18l1-2.5 2.5-1-2.5-1-1-2.5Z" />
+      </symbol>
+      <symbol id="icon-arrow" viewBox="0 0 24 24">
+        <path d="M5 12h14m-5-5 5 5-5 5" />
+      </symbol>
+      <symbol id="icon-shield" viewBox="0 0 24 24">
+        <path d="M12 3 4.5 6v5.5c0 4.6 3.2 7.9 7.5 9.5 4.3-1.6 7.5-4.9 7.5-9.5V6L12 3Z" />
+        <path d="m9 12 2 2 4-4" />
+      </symbol>
+      <symbol id="icon-check" viewBox="0 0 24 24">
+        <path d="m5 12 4 4L19 6" />
+      </symbol>
+      <symbol id="icon-user" viewBox="0 0 24 24">
+        <circle cx="12" cy="8" r="3.5" />
+        <path d="M5 20c.7-3.5 3.1-5.5 7-5.5s6.3 2 7 5.5" />
+      </symbol>
+      <symbol id="icon-calendar" viewBox="0 0 24 24">
+        <rect x="3.5" y="5.5" width="17" height="15" rx="3" />
+        <path d="M8 3v5m8-5v5M3.5 10h17" />
+      </symbol>
+      <symbol id="icon-alert" viewBox="0 0 24 24">
+        <path d="M10.25 4.2 2.8 17.1A2 2 0 0 0 4.5 20h15a2 2 0 0 0 1.7-2.9l-7.45-12.9a2 2 0 0 0-3.5 0Z" />
+        <path d="M12 9v4m0 3.5v.1" />
+      </symbol>
+      <symbol id="icon-file" viewBox="0 0 24 24">
+        <path d="M6 3h8l4 4v14H6V3Z" />
+        <path d="M14 3v5h4M9 12h6m-6 4h4" />
+      </symbol>
+      <symbol id="icon-inbox" viewBox="0 0 24 24">
+        <path d="M4 4h16l2 11v5H2v-5L4 4Z" />
+        <path d="M2 15h6l2 3h4l2-3h6" />
+      </symbol>
+    </svg>
+
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="brand" href="./" aria-label="Итоги — на главную">
+          <span class="brand-mark"><svg><use href="#icon-sparkles"></use></svg></span>
+          <span>Итоги</span>
+        </a>
+        <span class="header-note"><span class="status-dot"></span>Мок интерфейса</span>
+      </div>
+    </header>
+
+    <main class="page-shell">
+      <section class="hero" aria-labelledby="page-title">
+        <p class="eyebrow">Встречи без лишней переписки</p>
+        <h1 id="page-title">Главное из каждой встречи</h1>
+        <p class="hero-description">Вставьте расшифровку — получите краткое резюме, список задач, ответственных и сроки.</p>
+      </section>
+
+      <section class="composer-card" aria-labelledby="meeting-text-label">
+        <form id="meeting-form" novalidate>
+          <div class="field-heading">
+            <label id="meeting-text-label" for="meeting-text">Текст встречи</label>
+            <span id="character-count" class="character-count">0 / 50 000</span>
+          </div>
+          <textarea
+            id="meeting-text"
+            name="text"
+            rows="10"
+            placeholder="Вставьте расшифровку разговора…"
+            aria-describedby="meeting-hint privacy-note input-error"
+            spellcheck="true"
+          ></textarea>
+          <div class="field-footer">
+            <p id="meeting-hint" class="field-hint">До 50 000 символов · можно вставить текст с именами участников</p>
+            <p id="input-error" class="input-error" role="alert" hidden></p>
+          </div>
+          <div class="privacy-note" id="privacy-note">
+            <svg aria-hidden="true"><use href="#icon-shield"></use></svg>
+            <span>Текст передаётся в Polza.ai для обработки. Не вводите конфиденциальные данные.</span>
+          </div>
+          <div class="form-actions">
+            <span class="keyboard-hint"><kbd>Ctrl</kbd><span>+</span><kbd>Enter</kbd><span>для запуска</span></span>
+            <button id="submit-button" class="primary-button" type="submit">
+              <svg aria-hidden="true"><use href="#icon-sparkles"></use></svg>
+              <span>Сформировать резюме</span>
+            </button>
+          </div>
+        </form>
+      </section>
+
+      <div id="status-region" class="status-region" aria-live="polite"></div>
+
+      <section class="examples-section" aria-labelledby="examples-title">
+        <div class="section-heading">
+          <div>
+            <h2 id="examples-title">Примеры встреч</h2>
+            <p>Нет готовой расшифровки? Попробуйте один из сценариев.</p>
+          </div>
+          <span class="examples-count">3 примера</span>
+        </div>
+        <div id="examples-list" class="examples-grid"></div>
+        <noscript><p class="noscript-note">Для работы мока включите JavaScript.</p></noscript>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p>Демонстрационные данные · Ничего не сохраняется</p>
+    </footer>
+
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>

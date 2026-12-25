@@ -1,0 +1,10 @@
+{
+  "name": "meeting-summary-mock",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node mock/server.mjs",
+    "start": "node mock/server.mjs"
+  }
+}
